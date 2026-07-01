@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+      body{
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      .buttons-container{
+        display: flex;
+        flex-direction: row;
+        gap: 50;
+        align-items: center;
+        justify-content: center;
+        background-color: rgb(222, 222, 222);
+        height: 100vh;
+        
+      }
+      button{
+        display: flex;
+        background-color: rgb(25, 135, 84);
+        color: white;
+        margin-left: 10px;
+        align-items: center;
+        padding: 10px ;
+        border: none;
+        height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function Button({ count, setCount }) {
+        function counter() {
+          setCount(count + 1);
+        }
+
+        function reset() {
+          setCount((count = 0));
+        }
+
+        return (
+          <div className="buttons-container">
+            {count === 1 ? (
+              <button onClick={counter}>Clicked {count} time</button>
+            ) : (
+              <button onClick={counter}>Clicked {count} times</button>
+            )}
+            <button onClick={reset}>Reset</button>
+            <button>Auto Click</button>
+          </div>
+        );
+      }
+
+      function App() {
+        const [count, setCount] = React.useState(0);
+
+        return (
+          <>
+            <Button count={count} setCount={setCount} />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

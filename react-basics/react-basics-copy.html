@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <title>React Basics Copy</title>
+  </head>
+  <body>
+    <div class="js-container-copy"></div>
+
+    <!-- <script src="https://unpkg.com/supersimpledev/dayjs.js"></script> -->
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      // const button = <button> Place your order </button>;
+      // const Todaydate = <span> Today is </span>;
+      // const br = <br />;
+      // const productCost = <span>Product cost: $</span>;
+      // const shippingCost = <span>Shipping cost: $</span>;
+      // const totalCost = <span>Total cost: $</span>;
+      // const costCalc = 10 + 2*8;
+
+      function ClockSystem() {
+        const day = day.js();
+        console.log(
+          "--------------------------- day ------------------------- ",
+        );
+        console.log({ day: day });
+
+        const [isTime, setIsTime] = React.useState(day.js().format("HH:mm:ss"));
+
+        function timeTeller() {
+          React.useEffect(() => {
+            const intervalId = setInterval(() => {
+              setIsTime(day.js().format("HH:mm:ss"));
+            }, 1000);
+            return () => clearInterval(intervalId);
+          }, []);
+        }
+
+        console.log([isTime]);
+
+        return (
+          <>
+            <p>Current Time: {isTime}</p>
+          </>
+        );
+      }
+      const container = document.querySelector(".js-container-copy");
+      ReactDOM.createRoot(container).render(<ClockSystem />);
+    </script>
+  </body>
+</html>

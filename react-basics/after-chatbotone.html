@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Chatbot One Exercise</title>
+    <style>
+      body {
+        font-family: Arial;
+      }
+      .button {
+        background-color: rgb(0, 123, 255);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 8px 15px;
+      }
+
+      .buttons-contiainer {
+        display: flex;
+        gap: 5px;
+      }
+
+      .login-form-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      input {
+        padding: 8px 20px;
+        border-radius: 5px;
+        border-width: 1.5px;
+        border-color: rgb(219, 213, 213);
+      }
+
+      p {
+        font-size: 20px;
+      }
+
+      .text-box-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .password-container {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .show-button {
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function TextBoxes({ placeholder, type }) {
+        return (
+          <div>
+            <input placeholder={placeholder} type={type} />
+          </div>
+        );
+      }
+
+      function Buttons({ text }) {
+        return (
+          <>
+            <button className="button">{text}</button>
+          </>
+        );
+      }
+
+      function LoginForm() {
+        const [showPassword, setShowPassword] = React.useState(false);
+
+        function passwordActions() {
+          if (showPassword === false) {
+            setShowPassword(true);
+          }
+          if (showPassword === true) {
+            setShowPassword(false);
+          }
+        }
+        return (
+          <div className="login-form-container">
+            <div className="text-box-container">
+              <TextBoxes placeholder="Enter email.." type="email" />
+              <div className="password-container">
+                {showPassword === false ? (
+                  <TextBoxes placeholder="Enter password.." type="password" />
+                ) : (
+                  <TextBoxes placeholder="Enter password.." type="text" />
+                )}
+                {showPassword === false ? (
+                  <button onClick={passwordActions} className="show-button">
+                    Show
+                  </button>
+                ) : (
+                  <button onClick={passwordActions} className="show-button">
+                    Hide
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="buttons-contiainer">
+              <Buttons text="Login" />
+              <Buttons text="Sign up" />
+            </div>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <>
+            <p>Hello, welcome to my website</p>
+            <LoginForm />
+          </>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
